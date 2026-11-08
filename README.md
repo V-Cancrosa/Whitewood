@@ -46,6 +46,7 @@ Lore jest w katalogu **`lore/`**. To tymi plikami wymieniasz się między czatam
 | `lore/vulpini.md` | imiona Vulpinów, Zejście |
 | `lore/swieta.md` | święta ras |
 | `lore/kalendarz.md` | rok w delcie, kiedy i jak często są święta, co wypada teraz |
+| `lore/zadania/*.md` | zadania poboczne dla MG (widoczne w Pracowni) |
 | `lore/postacie.md` | rysy postaci (Aeliana, Ulvrik), głównie dla MG |
 | `lore/gwary.tsv` | słowa z gwar ras |
 | `lore/miejsca/*.md` | jedno miejsce = jeden plik; wzór w `_SZABLON.md` |

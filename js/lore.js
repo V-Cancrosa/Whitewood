@@ -24,7 +24,8 @@
   }
   // ctx: { pub: bool, props: [] (zbiera propozycje), where: "nazwa pliku/sekcji" }
   function md(text, ctx = {}) {
-    const out = []; let list = null, para = [], table = null;
+    const out = []; let list = null, para = [], table = null, quote = null;
+    const flushQ = () => { if (quote) { out.push(`<blockquote><p>${quote.map(inline).join("<br>")}</p></blockquote>`); quote = null; } };
     const flushP = () => {
       if (!para.length) return;
       let t = para.join(" "); const prop = PROP.test(t); t = t.replace(PROP, ""); para = [];
@@ -48,6 +49,8 @@
       const line = raw.trim();
       const h = line.match(/^(#{3,4})\s+(.*)$/);
       const m = line.match(/^[-*]\s+(?:\[( |x)\]\s+)?(.*)$/);
+      if (line.startsWith(">")) { flushP(); flushL(); flushT(); (quote ||= []).push(line.replace(/^>\s?/, "")); continue; }
+      flushQ();
       if (line.startsWith("|")) { flushP(); flushL(); (table ||= []).push(line); continue; }
       flushT();
       if (h) { flushP(); flushL(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); }
@@ -60,7 +63,7 @@
       else if (!line) { flushP(); flushL(); }
       else { flushL(); para.push(line); }
     }
-    flushP(); flushL(); flushT();
+    flushP(); flushL(); flushT(); flushQ();
     return out.join("");
   }
 

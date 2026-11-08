@@ -645,7 +645,7 @@
       shop.innerHTML = `<div class="ws__locked"><p>Masz włączony widok gracza.</p><button class="btn btn--gold" type="button">Wróć do widoku twórcy</button></div>`;
       $("button", shop).addEventListener("click", WW.togglePlayerView);
     } else {
-      Promise.all([L.doc("do-ustalenia"), L.doc("osada"), L.doc("powodz"), L.doc("vulpini"), L.doc("swieta"), L.doc("wspomnienia"), L.doc("postacie"), L.doc("kalendarz"), L.places(), L.dict(), L.gwary()]).then(([todo, osada, powodz, vulpini, swieta, wspomnienia, postacie, kalendarz, places, dict, gwary]) => {
+      Promise.all([L.doc("do-ustalenia"), L.doc("osada"), L.doc("powodz"), L.doc("vulpini"), L.doc("swieta"), L.doc("wspomnienia"), L.doc("postacie"), L.doc("kalendarz"), L.doc("zadania/pod-moim-imieniem"), L.places(), L.dict(), L.gwary()]).then(([todo, osada, powodz, vulpini, swieta, wspomnienia, postacie, kalendarz, zadanie, places, dict, gwary]) => {
         const docs = [osada, powodz, vulpini, swieta, wspomnienia, postacie, kalendarz, ...places];
         const props = docs.flatMap(d => d.props.map(p => ({ ...p, href: d.file === "osada" ? "osada.html" : d.file === "powodz" ? "powodz.html" : d.file === "vulpini" ? "postacie.html" : d.file === "swieta" ? "ludy.html#swieta" : d.file === "wspomnienia" ? "opowiesc.html" : d.file === "postacie" ? "postacie.html" : d.file === "kalendarz" ? "osada.html#kalendarz" : `miejsce.html?id=${d.id}` })));
         const words = dict.filter(r => r.status !== "kanon");
@@ -673,6 +673,9 @@
           </section>
           <section class="ws__block"><h2>Miejsca</h2>
             <ul class="ws__places">${gmCount.map(({ p, n }) => `<li><a href="miejsce.html?id=${p.id}">${esc(p.name)}</a><span class="ws__st ws__st--${WW.slug(p.status)}">${esc(p.status)}</span><span>${n} notatek MG</span></li>`).join("")}</ul>
+          </section>
+          <section class="ws__block ws__quest" id="zadania"><h2>Zadanie poboczne: ${esc(zadanie.name)} <span class="ws__native">${esc(zadanie.native)}</span></h2>
+            ${zadanie.sections.map(sec => `<details class="ws__group"${/przysięga/i.test(sec.title) ? " open" : ""}><summary>${esc(sec.title)}</summary><div class="doc__body">${sec.html}</div></details>`).join("")}
           </section>
           <section class="ws__block ws__todo"><h2>Do ustalenia</h2>
             ${todo.intro}${todo.sections.map(s => `<h3>${esc(s.title)}</h3>${s.html}`).join("")}

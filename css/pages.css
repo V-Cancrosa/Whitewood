@@ -274,3 +274,7 @@ html[data-mode="tworca"] .nav__key { color: #e1a07a; border-color: rgba(179,84,4
 .calendar .md-table td:first-child { color: var(--birch); white-space: nowrap; }
 .calendar .doc__body h3 { margin-top: 28px; color: var(--gold-2); }
 @media (max-width: 900px) { .calendar .doc-layout { grid-template-columns: 1fr; } .calendar .md-table td:first-child { white-space: normal; } }
+
+.ws__native { font-family: var(--f-body); font-style: italic; font-weight: 600; color: var(--gold-2); font-size: .7em; margin-left: 8px; }
+.ws__quest blockquote { margin: 0 0 1em; padding: 14px 18px; border-left: 2px solid var(--gold); background: rgba(201,164,92,.06); color: var(--birch); font-size: 1.05em; }
+.ws__quest .doc__body p { color: var(--parch); }
