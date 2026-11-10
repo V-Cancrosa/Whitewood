@@ -3,12 +3,12 @@ id: pod-moim-imieniem
 nazwa: Pod moim imieniem
 birdfolk: nain salun-te
 birdfolk_znaczenie: „moim imieniem”
-status: propozycja
+status: kanon
 ---
 
 <!--
 Zadanie poboczne dla MG. Wszystkie sekcje „· MG” widzą tylko twórcy.
-„[?]” = propozycja, „## Tytuł · ?” = cała sekcja jest propozycją.
+„” = propozycja, „## Tytuł · ?” = cała sekcja jest propozycją.
 -->
 
 ## O co chodzi · MG
@@ -17,8 +17,7 @@ Drużyna przychodzi do Whitewood jako obcy: są poza kręgiem (`kakor`). Żeby p
 
 Zgodnie z Kodeksem Przyjęcia Obcych poręczyciel (`donat`) odpowiada reputacją za czyny przybysza. Jack poręcza imieniem potocznym i nazwą rodu, nigdy prawdziwym imieniem. Dla Vulpina to ciężki gest: stawia na szali nie tylko siebie, ale cały ród Thorlenów.
 
-## Co daje Drugi Krąg · ?
-
+## Co daje Drugi Krąg
 | Poza kręgiem (`kakor`) | W Drugim Kręgu (`tekor`) |
 |---|---|
 | nocleg tylko w gospodzie (`kakattan`), za pieniądze | gościna w domach, jak u sąsiadów |
@@ -29,8 +28,7 @@ Zgodnie z Kodeksem Przyjęcia Obcych poręczyciel (`donat`) odpowiada reputacją
 
 Nadal nie mają ziemi ani głosu: to daje dopiero Pierwszy Krąg, po latach (Zasada Korzenia).
 
-## Przebieg · ?
-
+## Przebieg
 **1. Próg, zanim Dąb.** Na Zachodniej sprawy idą najpierw na próg najstarszej sąsiadki z Gallusów (obyczaj Progów, `tankirsal`). Ona pamięta Jacka jako lisię, które za dużo mówiło. Zanim pośle sprawę pod Dąb, zapyta: czy ten, kto odszedł bez słowa, wciąż jest z Pierwszego Kręgu?
 
 **2. Kto poręczy za poręczyciela.** Ktoś z Pierwszego Kręgu musi potwierdzić, że Jack nadal tu przynależy. Naturalne osoby to Aeliana albo Ulvrik. Ulvrik powie prawdę wprost, czyli także to, że lis odszedł bez słowa. Aeliana potwierdzi sucho i dokładnie, i nie da poznać po sobie, ile ją to kosztuje.
@@ -110,16 +108,14 @@ Rejestr uroczysty (`kösal`): przed Ogą i Radą, z pełnymi formami i umlautami
 > ögsal: es. !jack! = donat. saor = tekat-or. kosen kor-su.
 > Rozstrzygnięcie: tak. Jack jest poręczycielem. Oni są przyjęci w próbie. Witajcie w kręgu.
 
-## Komplikacje · ?
-
+## Komplikacje
 - **Ulvrik** zgadza się potwierdzić, że Jack jest z Pierwszego Kręgu, ale tylko jeśli Jack najpierw powie mu wprost, dlaczego odszedł bez słowa. Lupin nie poręczy słowem za kogoś, kto słowa nie dotrzymał.
 - **Sprawa kury** wraca na Progu. Sąsiadka pyta, czy poręczyciel, o którym mówi się, że ukradł kurę, ma czyste imię. Jeśli tak, niech to powie przy wszystkich.
 - **Pasożytnictwo.** Jeden z członków Rady żąda, żeby dhampir przysiągł, że w Whitewood nie napije się niczyjej krwi. Co, jeśli to obietnica, której nie może dotrzymać?
 - **Ishni.** Ktoś z Cervanów przynosi wieść: przy granicy lasu znaleziono ślady wielkiego kopyta, a obok ślad walki. Rada pyta, czy drużyna przyniosła ze sobą coś, czego las nie akceptuje.
 - **Cena poręczenia.** Rada zgadza się, ale z warunkiem: przez Drugi Krąg ktoś z drużyny musi naprawić most z podgryzionymi linami przed porą ulew (haczyk z Delty). Poręczyciel odpowiada, jeśli nie zdążą.
 
-## Co dalej · ?
-
+## Co dalej
 - Od tej chwili każdy czyn drużyny w Whitewood obciąża imię Jacka i rodu Thorlenów. Dobry moment, żeby MG raz czy dwa przypomniał o tym w zwykłej rozmowie.
 - Rocznica przyjęcia to dla każdego z nich osobny **Dzień Progu** (`tekorgal`), na który zapraszają swojego poręczyciela.
 - Kto z drużyny chciałby kiedyś zostać naprawdę, może zasadzić brzozę według obyczaju młodych brzóz (`silanko-durol`).
