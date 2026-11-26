@@ -38,6 +38,15 @@
   WW.logout = () => { store.set(KEY, null); store.set(VIEW, null, sessionStorage); location.reload(); };
   WW.togglePlayerView = () => { store.set(VIEW, playerView() ? null : "gracz", sessionStorage); location.reload(); };
 
+  /* ---------- ruch: pełny albo ograniczony ----------
+     Wybór zapamiętuje przeglądarka; bez wyboru decyduje ustawienie systemu. */
+  const MOTION = "ww-ruch";
+  const systemReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPick = store.get(MOTION);
+  WW.reducedMotion = motionPick === "ograniczony" || (motionPick !== "pelny" && systemReduced);
+  document.documentElement.dataset.motion = WW.reducedMotion ? "reduced" : "full";
+  WW.toggleMotion = () => { store.set(MOTION, WW.reducedMotion ? "pelny" : "ograniczony"); location.reload(); };
+
   /* ---------- menu ---------- */
   const PAGES = [
     ["osada.html", "Osada"], ["index.html#atlas", "Atlas"], ["kronika.html", "Kronika"], ["powodz.html", "Powódź"],
@@ -55,6 +64,13 @@
       ${PAGES.map(([href, label]) => `<a href="${href}"${href === here ? ' class="is-active" aria-current="page"' : ""}>${label}</a>`).join("")}
       ${WW.creator ? `<a href="pracownia.html" class="nav__workshop${here === "pracownia.html" ? " is-active" : ""}">Pracownia</a>` : ""}
     </nav>
+    <button class="nav__motion" type="button" aria-pressed="${!WW.reducedMotion}"
+      aria-label="${WW.reducedMotion ? "Animacje wyłączone. Włącz animacje" : "Animacje włączone. Wyłącz animacje"}"
+      title="${WW.reducedMotion ? "Animacje wyłączone — kliknij, by włączyć" : "Animacje włączone — kliknij, by wyłączyć"}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">${WW.reducedMotion
+        ? '<path d="M3 12h18"/><path d="M5 8h2M17 8h2M5 16h2M17 16h2"/>'
+        : '<path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3.5 5-2"/>'}</svg>
+    </button>
     <button class="nav__key" type="button" aria-label="${WW.creator ? "Tryb twórców" : "Wejście dla twórców"}" title="${WW.creator ? "Tryb twórców" : "Wejście dla twórców"}">
       ${WW.creator ? (WW.mode === "tworca" ? "Twórca" : "Widok gracza") : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>`}
     </button>
@@ -99,6 +115,7 @@
         <button type="button" class="gate__close" aria-label="Zamknij">×</button>
       </form>`;
   document.body.appendChild(dlg);
+  $(".nav__motion", nav).addEventListener("click", WW.toggleMotion);
   $(".nav__key", nav).addEventListener("click", () => { dlg.showModal(); $("input", dlg)?.focus(); });
   $(".gate__close", dlg).addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });

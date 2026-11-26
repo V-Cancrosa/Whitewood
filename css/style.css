@@ -582,10 +582,15 @@ kbd { font-family: var(--f-body); border: 1px solid var(--line); padding: 0 6px;
 /* =========================================================
    REDUCED MOTION
    ========================================================= */
+/* Ruch: html[data-motion="reduced"] ustawia przełącznik w menu (js/site.js).
+   Bez wyboru i bez skryptu decyduje ustawienie systemu. */
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+html[data-motion="reduced"] .reveal, html[data-motion="reduced"] .reveal-stagger > *, html[data-motion="reduced"] .reveal-up, html[data-motion="reduced"] .hero__title .ch { opacity: 1 !important; transform: none !important; filter: none !important; }
+html[data-motion="reduced"] body::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal, .reveal-stagger > *, .reveal-up, .hero__title .ch { opacity: 1 !important; transform: none !important; filter: none !important; }
-  body::before { display: none; }
+  html:not([data-motion]) *, html:not([data-motion]) *::before, html:not([data-motion]) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html:not([data-motion]) .reveal, html:not([data-motion]) .reveal-stagger > *, html:not([data-motion]) .reveal-up, html:not([data-motion]) .hero__title .ch { opacity: 1 !important; transform: none !important; filter: none !important; }
+  html:not([data-motion]) body::before { display: none; }
 }
 
 /* =========================================================

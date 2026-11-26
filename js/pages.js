@@ -8,7 +8,7 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = WW.reducedMotion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
   const D = window.WW, L = WW.lore, creator = WW.mode === "tworca";
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   const gmTag = '<span class="gm-tag">MG</span>';
