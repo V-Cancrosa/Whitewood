@@ -25,7 +25,16 @@
   // ctx: { pub: bool, props: [] (zbiera propozycje), where: "nazwa pliku/sekcji" }
   function md(text, ctx = {}) {
     const out = []; let list = null, para = [], table = null, quote = null;
-    const flushQ = () => { if (quote) { out.push(`<blockquote><p>${quote.map(inline).join("<br>")}</p></blockquote>`); quote = null; } };
+    const flushQ = () => {
+      if (!quote) return;
+      const tool = (quote[0] || "").match(/^::(pazur|pióro)::$/);
+      if (tool) {
+        const lines = quote.slice(1), cls = tool[1] === "pazur" ? "kuropatwa-drap" : "kuropatwa";
+        const plain = lines.map(l => esc(l.replace(/`/g, ""))).join("<br>");
+        out.push(`<blockquote class="kp-quote"><p class="kp-quote__script ${cls}" aria-hidden="true">${plain}</p><p class="kp-quote__latin">${lines.map(inline).join("<br>")}</p><p class="kp-quote__tool">Kuropatwa, zapis ${tool[1] === "pazur" ? "pazurem" : "piórem"}</p></blockquote>`);
+      } else out.push(`<blockquote><p>${quote.map(inline).join("<br>")}</p></blockquote>`);
+      quote = null;
+    };
     const flushP = () => {
       if (!para.length) return;
       let t = para.join(" "); const prop = PROP.test(t); t = t.replace(PROP, ""); para = [];

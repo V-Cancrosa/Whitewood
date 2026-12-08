@@ -134,6 +134,7 @@
   foot.className = "footer";
   foot.innerHTML = `
     <div class="wrap">
+      <p class="footer__kp kuropatwa" aria-hidden="true">silun strig</p>
       <p class="footer__farewell">silun strig</p>
       <p class="footer__gloss">spokoju nocy</p>
       <nav class="footer__nav">${PAGES.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</nav>

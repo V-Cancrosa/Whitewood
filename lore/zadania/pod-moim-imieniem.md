@@ -45,6 +45,7 @@ Nadal nie mają ziemi ani głosu: to daje dopiero Pierwszy Krąg, po latach (Zas
 
 Rejestr uroczysty (`kösal`): przed Ogą i Radą, z pełnymi formami i umlautami. Akcent zawsze na pierwszą sylabę. Jack jest ssakiem, więc wymawia wszystko w pełni.
 
+> ::pazur::
 > kosen, ogä!! kornik. kosen, kösal.
 > na = !jack! durtan-in !thorlene!, sekorat.
 > na kir-ło kate. sena na kir-ka-ło sete.

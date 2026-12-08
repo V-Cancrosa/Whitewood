@@ -296,3 +296,34 @@ html[data-mode="tworca"] .nav__key { color: #e1a07a; border-color: rgba(179,84,4
   .nav__motion + .nav__key { margin-left: 0; margin-right: 0; }
 }
 @media (max-width: 380px) { .nav__brand span { letter-spacing: .12em; font-size: 12px; } }
+
+/* =========================================================
+   KUROPATWA — pismo Birdfolku (fonty z repo birdfolk_kuropatwa)
+   ========================================================= */
+.kuropatwa, .kuropatwa-drap { line-height: 1.5; letter-spacing: .02em; font-style: normal; font-weight: 400; }
+.hero__script { font-size: clamp(30px, 4vw, 48px); color: var(--gold-2); margin: 18px 0 0; opacity: .9; text-shadow: 0 1px 18px rgba(0,0,0,.7); }
+.hero__script + .hero__native { margin-top: 6px; }
+.name-out dd.kp { font-size: 1.6em; color: var(--birch); letter-spacing: .04em; }
+.name-out dd.kuropatwa-drap { color: #e8c3ab; }
+.word__kp { display: block; font-size: 1.15em; color: var(--gold); opacity: .75; margin: 2px 0 4px; }
+.word:hover .word__kp { opacity: 1; }
+.tr__kp { font-size: clamp(24px, 2.6vw, 32px); color: var(--gold-2); margin: 0 0 10px; word-break: break-word; }
+.ppage__kp { font-size: clamp(26px, 3vw, 38px); color: var(--gold-2); margin: 10px 0 0; opacity: .85; text-shadow: 0 1px 18px rgba(0,0,0,.8); }
+.footer__kp { font-size: clamp(26px, 4vw, 44px); color: var(--gold); opacity: .7; margin: 0 0 6px; }
+.kp-quote { margin: 0 0 1em; padding: 20px 22px; border-left: 2px solid var(--gold); background: rgba(201,164,92,.06); }
+.kp-quote__script { font-size: clamp(20px, 2.2vw, 28px); color: var(--birch); margin: 0 0 16px !important; line-height: 1.7; }
+.kp-quote__script.kuropatwa-drap { color: #f0dcc8; }
+.kp-quote__latin { color: var(--parch) !important; font-size: .98em; margin: 0 !important; }
+.kp-quote__tool { margin: 12px 0 0 !important; font-family: var(--f-display); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--faint) !important; }
+
+.script { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; border: 1px solid var(--line); padding: clamp(26px, 3vw, 40px); margin-bottom: clamp(40px, 6vw, 70px); background: linear-gradient(160deg, rgba(201,164,92,.05), transparent 50%); }
+.script__text p { color: var(--parch); margin: 0 0 .9em; font-size: .98em; }
+.script__text code.native { font-family: var(--f-body); font-weight: 600; font-style: italic; color: var(--gold-2); }
+.script__samples figure { margin: 0 0 22px; }
+.script__samples p { font-size: clamp(26px, 2.8vw, 36px); color: var(--birch); margin: 0 0 6px; }
+.script__samples .kuropatwa-drap { color: #f0dcc8; }
+.script__samples figcaption { font-size: .85em; color: var(--muted); font-style: italic; }
+.script__samples figcaption span { font-style: normal; font-weight: 600; color: var(--gold-2); }
+@media (max-width: 860px) { .script { grid-template-columns: 1fr; } }
+.name-out dd.kuropatwa { font-family: "Kuropatwa", serif; font-weight: 400; }
+.name-out dd.kuropatwa-drap { font-family: "Kuropatwa Drap", "Kuropatwa", serif; font-weight: 400; }

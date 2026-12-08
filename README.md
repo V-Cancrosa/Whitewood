@@ -21,6 +21,13 @@ Strona jest statyczna: HTML, CSS i JS, bez budowania i bez zależności.
 | `miejsce.html?id=…` | pełna strona jednego miejsca (generowana z pliku w `lore/miejsca/`) |
 | `pracownia.html` | tylko dla twórców: propozycje, słowa, miejsca do opisania, otwarte pytania |
 
+## Pismo Kuropatwa
+
+Fonty pisma Birdfolku są w `fonts/`, skopiowane bez zmian z repozytorium
+[V-Cancrosa/Birdfolk_Kuropatwa](https://github.com/V-Cancrosa/Birdfolk_Kuropatwa). Tam zmienia się kształty liter; tutaj tylko je wyświetlamy (szczegóły w `fonts/README.md`).
+
+Kuropatwa pojawia się obok zapisu łacińskiego: na stronie głównej, w nazwach miejsc, w słowniku, w tłumaczu, w zapisie imienia (piórem i pazurem), w stopce i w przysiędze Jacka (pazurem). W plikach lore cytat zaczynający się od `> ::pazur::` albo `> ::pióro::` wyświetla się Kuropatwą.
+
 ## Animacje
 
 Przycisk z falą w menu włącza i wyłącza animacje (mgła, cząsteczki, paralaksa, fale Powodzi, przejścia). Wybór zapamiętuje przeglądarka i obowiązuje na wszystkich stronach. Dopóki nic nie wybierzesz, strona trzyma się ustawienia systemu („ogranicz ruch”).

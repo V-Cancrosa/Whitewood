@@ -284,7 +284,10 @@
       const raw = nameIn.value.trim().toLowerCase();
       if (!raw) { out.innerHTML = `<dt>—</dt><dd>wpisz imię</dd>`; return; }
       const words = raw.split(/\s+/);
-      out.innerHTML = `<dt>Kuropatwa</dt><dd>${words.map(w => "!" + esc(w) + "!").join(" ")}</dd>
+      const marked = words.map(w => "!" + esc(w) + "!").join(" ");
+      out.innerHTML = `<dt>Zapis</dt><dd>${marked}</dd>
+        <dt>Piórem</dt><dd class="kp kuropatwa">${marked}</dd>
+        <dt>Pazurem</dt><dd class="kp kuropatwa-drap">${marked}</dd>
         <dt>Prawdziwe</dt><dd>${words.map(w => "!!" + esc(w) + "!!").join(" ")}</dd>
         <dt>Wymowa ptasia</dt><dd>${words.map(birdify).join(" ")}</dd>`;
     };
@@ -311,7 +314,7 @@
       const q = norm(search.value.trim());
       const rows = DICT.filter(r => (cat === "wszystko" || r.cat === cat || (cat === "propozycje" && r.status !== "kanon")) && (!q || norm(`${r.word} ${r.meaning} ${r.ety}`).includes(q)));
       dictTable.innerHTML = rows.length
-        ? rows.map(r => `<div class="word${r.status !== "kanon" ? " word--prop" : ""}" role="listitem"><b>${esc(r.word)}</b><span>${esc(r.meaning)}</span>${r.ety ? `<i>${esc(r.ety)}</i>` : ""}${r.status !== "kanon" ? `<em class="word__status">${esc(r.status)}</em>` : ""}</div>`).join("")
+        ? rows.map(r => `<div class="word${r.status !== "kanon" ? " word--prop" : ""}" role="listitem"><b>${esc(r.word)}</b><span class="word__kp kuropatwa" aria-hidden="true">${esc(r.word)}</span><span>${esc(r.meaning)}</span>${r.ety ? `<i>${esc(r.ety)}</i>` : ""}${r.status !== "kanon" ? `<em class="word__status">${esc(r.status)}</em>` : ""}</div>`).join("")
         : `<p class="dict__empty">Brak takiego słowa — może jeszcze nie zostało wymówione.</p>`;
       const props = DICT.filter(r => r.status !== "kanon").length;
       count.textContent = `${rows.length} z ${DICT.length} słów${props ? ` · ${props} propozycji` : ""}`;
@@ -448,7 +451,7 @@
       if (dir === "bf") {
         const res = toPolish(text);
         const line = res.map(r => r.punct ? r.punct : (r.q ? "czy " : "") + (r.emph ? "<b>" : "") + (r.name ? `<span class="tr__name">${esc(r.parts[0].g)}</span>` : r.parts.filter(p => p.root).map(p => esc(p.g)).join(" ") || `<span class="tr__unk">${esc(r.src)}</span>`) + (r.emph ? "</b>" : "")).join(" ").replace(/ ([.,:;?!])/g, "$1");
-        out.innerHTML = `<p class="tr__line">${line}</p>
+        out.innerHTML = `<p class="tr__kp kuropatwa" aria-hidden="true">${esc(text)}</p><p class="tr__line">${line}</p>
           <div class="tr__words">${res.filter(r => !r.punct).map(r => `<div class="tr__word${r.ok ? "" : " is-unknown"}">
             <b>${esc(r.src)}</b>${r.name ? `<span class="tr__tag">${esc(r.name)}</span>` : ""}${r.emph ? '<span class="tr__tag">istotne</span>' : ""}${r.q ? '<span class="tr__tag">pytanie</span>' : ""}
             <div class="tr__morphs">${r.parts.map(p => `<span class="tr__m${p.root ? " is-root" : ""}"><code>${esc(p.m)}</code><i>${esc(p.g)}</i></span>`).join("")}</div>
@@ -456,7 +459,8 @@
       } else {
         const res = toBirdfolk(text);
         const line = res.map(r => r.punct ? r.punct : r.ok ? esc(r.cands[0].word) : `<span class="tr__unk">?${esc(r.src)}?</span>`).join(" ").replace(/ ([.,:;?!])/g, "$1");
-        out.innerHTML = `<p class="tr__line tr__line--bf">${line}</p>
+        const bfPlain = res.map(r => r.punct ? r.punct : r.ok ? r.cands[0].word : "").filter(Boolean).join(" ").replace(/ ([.,:;?!])/g, "$1");
+        out.innerHTML = `<p class="tr__line tr__line--bf">${line}</p>${bfPlain ? `<p class="tr__kp kuropatwa" aria-hidden="true">${esc(bfPlain)}</p>` : ""}
           <div class="tr__words">${res.filter(r => !r.punct).map(r => `<div class="tr__word${r.ok ? "" : " is-unknown"}">
             <b>${esc(r.src)}</b>${r.guess ? `<span class="tr__tag">≈ ${esc(r.guess)}</span>` : ""}
             <div class="tr__morphs">${r.ok ? r.cands.slice(0, 4).map(c => `<span class="tr__m is-root"><code>${esc(c.word)}</code><i>${esc(c.meaning)}</i></span>`).join("") : '<span class="tr__m"><i>brak w słowniku — może trzeba je stworzyć</i></span>'}</div>
@@ -602,6 +606,7 @@
             <p class="eyebrow">${esc(loc.kind)}${creator && loc.status !== "kanon" ? ` · <span class="place__status">${esc(loc.status)}</span>` : ""}</p>
             <h1>${esc(loc.name)}</h1>
             <p class="ppage__native"><code>${esc(loc.native)}</code>${loc.nativeGloss ? " — " + esc(loc.nativeGloss) : ""}</p>
+            ${loc.native && loc.native !== "—" ? `<p class="ppage__kp kuropatwa" aria-hidden="true">${esc(loc.native)}</p>` : ""}
           </div>
         </header>
         <div class="wrap ppage__body">

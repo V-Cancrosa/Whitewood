@@ -17,6 +17,7 @@
 <script>try{var m=localStorage.getItem("ww-ruch");document.documentElement.dataset.motion=m==="ograniczony"||(m!=="pelny"&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"reduced":"full"}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/lore.css">
+<link rel="stylesheet" href="fonts/kuropatwa.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
 <body class="subpage">
@@ -37,6 +38,20 @@
       <article><h3>!istotność!</h3><p>Wykrzyknik nie oznacza krzyku, lecz istotność. Ruchomy, stawiany przed słowem, które w zdaniu jest najważniejsze. Imię bez znacznika jest niewidzialne.</p></article>
       <article><h3>s · t · k</h3><p>Dystans mierzy się względem kręgu, nie siebie: <em>sen</em> — bliski mnie, <em>ten</em> — wspólny, <em>kan</em> — poza naszym kręgiem.</p></article>
     </div>
+
+    <!-- Pismo Kuropatwa (font i lore pisma: repo birdfolk_kuropatwa) -->
+    <section class="script reveal" aria-labelledby="scriptTitle">
+      <div class="script__text">
+        <h3 class="tool__title" id="scriptTitle">Kuropatwa — pismo</h3>
+        <p>Litery wiszą pod <strong>gałęzią</strong>, która łączy całe słowo, jak ptak na żerdzi, bo ciągłość mowy ma pierwszeństwo. Spacja przerywa gałąź, łącznik to goła gałąź, a <code class="native">!</code> i <code class="native">?</code> przebijają ją w górę.</p>
+        <p>Historię widać w kształcie znaków. Rdzeń dali Corvum: proste rysy, które da się wydrapać dziobem. Ssaki dopisały łuk warg, Loxodoni belkę nad umlautem. <code class="native">a</code> i <code class="native">A</code> wyglądają tak samo, bo nikt nie jest zapisany jako ważniejszy.</p>
+        <p>Pisze się ją na dwa sposoby: <strong>piórem</strong> (listy, księgi, dokumenty) albo <strong>pazurem</strong> (kora, kamień, znaki szlaku, podpisy pod przysięgą). Dawne pismo, Humblescratch, przetrwało tylko w dokumentach ceremonialnych.</p>
+      </div>
+      <div class="script__samples">
+        <figure><p class="kuropatwa" aria-hidden="true">kosen kor-su, !jack!</p><figcaption>piórem · <span>kosen kor-su, !jack!</span> — witam w kręgu, Jacku</figcaption></figure>
+        <figure><p class="kuropatwa-drap" aria-hidden="true">na !tar saor nain salun-te.</p><figcaption>pazurem · <span>na !tar saor nain salun-te.</span> — biorę ich pod moje imię</figcaption></figure>
+      </div>
+    </section>
 
     
     <div class="tool translator reveal" id="translator">
